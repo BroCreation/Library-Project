@@ -39,31 +39,22 @@ const Book = function (title, author, pages, hasRead) {
     this.id = crypto.randomUUID();
 }
 
-function addBookToLibrary() {
-    // const title = prompt('Enter title: ');
-    // const author = prompt('Enter author name: ');
-    // const pages = prompt('Enter number of pages: ');
-    // const response = prompt('Have you read this book? (Y/N): ').toUpperCase(); 
-    let hasRead;
-    if (response === 'Y') {
-        hasRead = true;
-    } else {
-        hasRead = false;
-    }
-    library.push(new Book(title, author, pages, hasRead));
-    console.dir(library);
+function addBookToLibrary(event) {
+    event.preventDefault();
+    const titleInput = document.querySelector('input#title').value;
+    const authorInput = document.querySelector('input#author').value;
+    const pagesInput = document.querySelector('input#pages').value;
+    const readInput = document.querySelector('input#read').checked;
+    
+    library.push(new Book(titleInput, authorInput, pagesInput, readInput));
+    toggleModel();
+    displayAllBooks();
 }
 
 function displayAllBooks() {
     const cardsElem = document.querySelector('.cards');
-    // const html = `
-    //     <div class="card">
-    //         <p>Title Name: <span class="title"></span></p>
-    //         <p>Author Name: <span class="author"></span></p>
-    //         <p>Number of Pages: <span class="pages"></span></p>
-    //         <p><span class="hasRead"></span></p>
-    //     </div>
-    // `;
+    cardsElem.innerHTML = '';
+
     library.forEach((book) => {
         const cardElem = document.createElement('div');
         cardElem.classList.add('card');
@@ -83,14 +74,16 @@ function displayAllBooks() {
     })
 }
 
-displayAllBooks();
 
 const addBtn = document.querySelector('#addBtn');
 const createBookForm = document.querySelector('#createBookForm');
 const cardSection = document.querySelector('.cards');
+
+document.addEventListener('DOMContentLoaded', displayAllBooks);
 addBtn.addEventListener('click', toggleModel);
+createBookForm.addEventListener('submit', addBookToLibrary);
 
 function toggleModel() {
-    cardSection.classList.toggle('invisible');
+    cardSection.parentElement.classList.toggle('invisible');
     createBookForm.classList.toggle('invisible');
 }
