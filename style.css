@@ -5,7 +5,7 @@
 }
 
 body {
-    padding: 0.5em;
+    padding: 1em 0.5em;
     font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     background-color: #333;
 }
@@ -22,6 +22,7 @@ h1 {
 .model {
     position: absolute;
     background-color: whitesmoke;
+    color: #333;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
@@ -63,6 +64,8 @@ h1 {
 .model button[type="submit"] {
     height: 45px;
     font-size: 1rem;
+    font: inherit;
+    font-weight: bold;
 }
 
 .model input[type="checkbox"] {
@@ -71,6 +74,7 @@ h1 {
     height: 25px;
     border: 1px solid #333;
     border-radius: 2px;
+    transform: translateY(-0.025%);
     position: relative;
 }
 
@@ -92,7 +96,7 @@ h1 {
 }
 
 .add-btn {
-    position: absolute;
+    position: fixed;
     bottom: 0.5em;
     right: 0.5em;
     font-size: 2rem;
@@ -104,6 +108,33 @@ h1 {
     opacity: 0.7;
 }
 
+/* CARDS */
+.card-section {
+    background-color: whitesmoke;
+    border-radius: 0.4em;
+    padding: 0.7em;
+}
+
+.cards {
+    margin-top: 0.5em;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 0.7em;
+}
+
+.card {
+    padding: 1.2em;
+    background-color: #333;
+    color: whitesmoke;
+    border-radius: 0.25em;
+}
+
+.card > * {
+    border-bottom: 1px solid whitesmoke;
+    padding: 0.4em 0;
+}
+
+/* Utitily Classes */
 .invisible {
     display: none;
 }

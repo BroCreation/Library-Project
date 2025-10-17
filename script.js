@@ -54,10 +54,43 @@ function addBookToLibrary() {
     console.dir(library);
 }
 
+function displayAllBooks() {
+    const cardsElem = document.querySelector('.cards');
+    // const html = `
+    //     <div class="card">
+    //         <p>Title Name: <span class="title"></span></p>
+    //         <p>Author Name: <span class="author"></span></p>
+    //         <p>Number of Pages: <span class="pages"></span></p>
+    //         <p><span class="hasRead"></span></p>
+    //     </div>
+    // `;
+    library.forEach((book) => {
+        const cardElem = document.createElement('div');
+        cardElem.classList.add('card');
+        const titleElem = document.createElement('p');
+        titleElem.innerHTML = `Title Name: <span class="title">${book.title}</span>`;
+        const authorElem = document.createElement('p');
+        authorElem.innerHTML = `Author Name: <span class="author">${book.author}</span>`;
+        const pagesElem = document.createElement('p');
+        pagesElem.innerHTML = `Number of Pages: <span class="pages">${book.pages}</span>`;
+        const hasReadElem = document.createElement('p');
+        hasReadElem.innerHTML = (book.hasRead) ? `You have read this book atleast once.` : `You haven't read this book.`;
+        cardElem.appendChild(titleElem);
+        cardElem.appendChild(authorElem);
+        cardElem.appendChild(pagesElem);
+        cardElem.appendChild(hasReadElem);
+        cardsElem.appendChild(cardElem);
+    })
+}
+
+displayAllBooks();
+
 const addBtn = document.querySelector('#addBtn');
 const createBookForm = document.querySelector('#createBookForm');
+const cardSection = document.querySelector('.cards');
 addBtn.addEventListener('click', toggleModel);
 
 function toggleModel() {
+    cardSection.classList.toggle('invisible');
     createBookForm.classList.toggle('invisible');
 }
