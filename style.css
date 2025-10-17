@@ -16,7 +16,12 @@ h1 {
     background-color: whitesmoke;
     color: #333;
     border-radius: 0.2em;
-    margin-bottom: 0.5em;
+    margin-bottom: 0.3em;
+    position: sticky;
+    top: 0;
+    left: 0;
+    right: 0;
+    border-bottom: 0.2em solid #333;
 }
 
 .model {
@@ -88,7 +93,7 @@ h1 {
     left: 0;
     background-color: #333;
     transform: scale(0);
-    transition: transform 0.2s ease-in-out;
+    transition: transform 0.15s ease-in-out;
 }
 
 .model input[type="checkbox"]:checked::before {

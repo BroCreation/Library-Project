@@ -47,7 +47,7 @@ function addBookToLibrary(event) {
     const readInput = document.querySelector('input#read').checked;
     
     library.push(new Book(titleInput, authorInput, pagesInput, readInput));
-    toggleModel();
+    toggleModal();
     displayAllBooks();
 }
 
@@ -80,10 +80,27 @@ const createBookForm = document.querySelector('#createBookForm');
 const cardSection = document.querySelector('.cards');
 
 document.addEventListener('DOMContentLoaded', displayAllBooks);
-addBtn.addEventListener('click', toggleModel);
+document.addEventListener('click', closeModal);
+addBtn.addEventListener('click', toggleModal);
 createBookForm.addEventListener('submit', addBookToLibrary);
 
-function toggleModel() {
+let isModalOpen = false;
+
+function closeModal(e) {
+    // if modal is open and the element (e.target)
+    // I am clicking on is NOT inside of createForm then close Modal
+    if (isModalOpen && !createBookForm.contains(e.target)) {
+        isModalOpen = false;
+        createBookForm.classList.add('invisible');
+        cardSection.parentElement.classList.remove('invisible');
+        console.log('Modal closed by outside click');
+    }
+}
+
+function toggleModal(e) {
+    e.stopPropagation();
+    isModalOpen = !isModalOpen;
     cardSection.parentElement.classList.toggle('invisible');
     createBookForm.classList.toggle('invisible');
+    console.log(isModalOpen)
 }
