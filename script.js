@@ -3,31 +3,36 @@ const library = [
     title: "The Pragmatic Programmer",
     author: "Andrew Hunt and David Thomas",
     pages: 352,
-    hasRead: true
+    hasRead: true,
+    id: crypto.randomUUID()
   },
   {
     title: "Clean Code",
     author: "Robert C. Martin",
     pages: 464,
-    hasRead: true
+    hasRead: true,
+    id: crypto.randomUUID()
   },
   {
     title: "Eloquent JavaScript",
     author: "Marijn Haverbeke",
     pages: 472,
-    hasRead: false
+    hasRead: false,
+    id: crypto.randomUUID()
   },
   {
     title: "You Don't Know JS Yet",
     author: "Kyle Simpson",
     pages: 278,
-    hasRead: false
+    hasRead: false,
+    id: crypto.randomUUID()
   },
   {
     title: "Introduction to Algorithms",
     author: "Thomas H. Cormen",
     pages: 1312,
-    hasRead: true
+    hasRead: true,
+    id: crypto.randomUUID()
   }
 ];
 
@@ -47,7 +52,8 @@ function addBookToLibrary(event) {
     const readInput = document.querySelector('input#read').checked;
     
     library.push(new Book(titleInput, authorInput, pagesInput, readInput));
-    toggleModal();
+    createBookForm.classList.add('invisible');
+    cardSection.parentElement.classList.remove('invisible');
     displayAllBooks();
 }
 
@@ -66,14 +72,29 @@ function displayAllBooks() {
         pagesElem.innerHTML = `Number of Pages: <span class="pages">${book.pages}</span>`;
         const hasReadElem = document.createElement('p');
         hasReadElem.innerHTML = (book.hasRead) ? `You have read this book atleast once.` : `You haven't read this book.`;
+
+        const deleteBtn = document.createElement('button');
+        deleteBtn.textContent = "Delete";
+        deleteBtn.setAttribute('data-attribute', book.id);
+        deleteBtn.classList.add('error-btn');
+
         cardElem.appendChild(titleElem);
         cardElem.appendChild(authorElem);
         cardElem.appendChild(pagesElem);
         cardElem.appendChild(hasReadElem);
+        cardElem.appendChild(deleteBtn);
         cardsElem.appendChild(cardElem);
     })
 }
 
+function deleteBook(e) {
+    library.forEach(book => {
+        if (e.target.getAttribute('data-attribute') == book.id) {
+            library.splice(library.indexOf(book), 1);
+        }
+    })
+    displayAllBooks();
+}
 
 const addBtn = document.querySelector('#addBtn');
 const createBookForm = document.querySelector('#createBookForm');
@@ -82,6 +103,7 @@ const cardSection = document.querySelector('.cards');
 document.addEventListener('DOMContentLoaded', displayAllBooks);
 document.addEventListener('click', closeModal);
 addBtn.addEventListener('click', toggleModal);
+cardSection.addEventListener('click', deleteBook)
 createBookForm.addEventListener('submit', addBookToLibrary);
 
 let isModalOpen = false;
@@ -89,7 +111,7 @@ let isModalOpen = false;
 function closeModal(e) {
     // if modal is open and the element (e.target)
     // I am clicking on is NOT inside of createForm then close Modal
-    if (isModalOpen && !createBookForm.contains(e.target)) {
+    if (isModalOpen && !createBookForm.contains(e.target) && !addBtn.contains(e.target)) {
         isModalOpen = false;
         createBookForm.classList.add('invisible');
         cardSection.parentElement.classList.remove('invisible');
@@ -102,5 +124,4 @@ function toggleModal(e) {
     isModalOpen = !isModalOpen;
     cardSection.parentElement.classList.toggle('invisible');
     createBookForm.classList.toggle('invisible');
-    console.log(isModalOpen)
 }
