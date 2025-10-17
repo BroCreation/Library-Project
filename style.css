@@ -145,7 +145,15 @@ h1 {
 }
 
 .error-btn {
-    background-color: red;
+    background-color: red;    
+    margin-right: 0.6em;
+}
+
+.success-btn {
+    background-color: green;
+}
+
+.error-btn, .success-btn {
     color: whitesmoke;
     border: none;
     font: inherit;
@@ -155,12 +163,11 @@ h1 {
     font-weight: bold;
 }
 
-.error-btn:hover {
+.error-btn:hover, .success-btn:hover {
     opacity: 0.8;
     cursor: pointer;
-    box-shadow: 1px 1px 10px 0 rgba(245, 245, 245, 0.205);
 }
 
-.error-btn:active {
+.error-btn:active, .success-btn:active {
     opacity: 1;
 }
