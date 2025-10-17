@@ -53,3 +53,11 @@ function addBookToLibrary() {
     library.push(new Book(title, author, pages, hasRead));
     console.dir(library);
 }
+
+const addBtn = document.querySelector('#addBtn');
+const createBookForm = document.querySelector('#createBookForm');
+addBtn.addEventListener('click', toggleModel);
+
+function toggleModel() {
+    createBookForm.classList.toggle('invisible');
+}
